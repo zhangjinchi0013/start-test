@@ -27,4 +27,6 @@ git clone https://github.com/zhangjinchi0013/start-test.git "$HOME/.codex/skills
 | [PD 配比](references/pd-ratio.md) | 无需发压 | 按物理卡数计算理论单卡吞吐 |
 | [端到端](references/end-to-end.md) | 10 × 并发 | 同一稳态窗口同时满足两项时延要求，比较稳态单卡输出吞吐 |
 
+纯 D 和端到端摸高时，以当前最高达标并发点为中心，左右各验证至少两档。例如峰值在 C88，需检查 C86、C87、C89、C90，再结合 Running、Waiting、KV 和时延余量决定是否继续。峰值变化后重新补齐邻点。
+
 完整规则见 [SKILL.md](SKILL.md)。实际发压需要自行准备兼容的 AISBench、`aisbench_test.py`、数据生成脚本、模型和可访问的推理服务。启动及排查服务时另需 `start-server` 技能。本仓库只提供压测技能和参考文档。
