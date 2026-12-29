@@ -25,7 +25,7 @@ git clone https://github.com/zhangjinchi0013/start-test.git "$HOME/.codex/skills
 | 流程 | 默认正式请求数 | 验收与选点 |
 | :---: | :---: | :---: |
 | [纯 P](references/pure-prefill.md) | 4 × 并发 | 固定并发，RR=0 测基线，正 RR 均匀到达。全程 TTFT avg ≤ 上限的 80%（默认 8 s）即停，按达标轮全程 QPS 计算配比。确认 P 饱和仍无法达到目标时停止并报告未达标。保留实际前缀命中率，默认省略 KV 均值和峰值 |
-| [纯 D](references/pure-decode.md) | 10 × 并发 | 稳态 TPOT < 20 ms，比较稳态输出吞吐 |
+| [纯 D](references/pure-decode.md) | 10 × 并发 | 稳态 TPOT < 20 ms，比较稳态输出吞吐，正式结果表列出 D 端 KV Cache 均值和峰值 |
 | [PD 配比](references/pd-ratio.md) | 无需发压 | 按物理卡数计算理论单卡吞吐 |
 | [端到端](references/end-to-end.md) | 10 × 并发 | 同一稳态窗口同时满足两项时延要求，比较稳态单卡输出吞吐 |
 
