@@ -17,7 +17,7 @@
 - 对齐 AISBench 与服务采样时间，校准时钟偏差，禁止直接比较单调时钟和 Unix 时间戳。仅截取与 AISBench 稳态统计一致的窗口。每个采样时刻先将各 DP 的 Running、Waiting 求和，KV 使用率按容量加权，再统计窗口均值和峰值，同时保留各 DP 的均值和峰值。
 - 抢占次数取窗口计数器差量。投机指标先跨 DP 汇总同窗差量，平均接受长度 = 1 + 接受 token 数 / 草稿轮数，采信率 = 接受 token 数 / 草稿 token 数。使用稳态起止边界采样。计数器重置、分母为零、样本缺失或时钟无法对齐时标明受影响的指标不可用，不用全程指标替代稳态证据。
 
-按入口的并发摸高规则，按 AISBench 原生稳态平均 TPOT < 20 ms 筛选。按未舍入值判断，等于上限不达标。纯 D 不验收 TTFT。保留每档 default_perf 全程结果，再对同一批正式请求离线重算稳态。核对当前版本的 stable_stage、--reuse 参数、原始明细和时间戳，按原配置和工作目录执行，示意如下。
+按入口的并发摸高规则，按 AISBench 原生稳态平均 TPOT 低于本次 TPOT 上限（默认 20 ms）筛选。按未舍入值判断，等于上限不达标。纯 D 不验收 TTFT。保留每档 default_perf 全程结果，再对同一批正式请求离线重算稳态。核对当前版本的 stable_stage、--reuse 参数、原始明细和时间戳，按原配置和工作目录执行，示意如下。
 
 ```bash
 ais_bench --models "$MODEL_CONFIG" --datasets "$DATASET_CONFIG" --mode perf \

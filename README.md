@@ -18,6 +18,8 @@ git clone https://github.com/zhangjinchi0013/start-test.git "$HOME/.codex/skills
 
 ## 测试流程
 
+新实验发压前，技能会询问是否调整时延上限。纯 P 只确认 TTFT，纯 D 只确认 TPOT，端到端确认两项。回复“按默认”或 60 秒内未回复时，未指定的项目采用下表默认值。也可以直接说“本次 TTFT < 8 s，TPOT 保持默认”。同一实验后续调档和复测沿用已确认的值。
+
 | 流程 | 默认正式请求数 | 验收与选点 |
 | :---: | :---: | :---: |
 | [纯 P](references/pure-prefill.md) | 4 × 并发 | 稳态 TTFT < 10 s，按达标轮全程 QPS 计算配比 |
