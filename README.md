@@ -27,7 +27,7 @@ git clone https://github.com/zhangjinchi0013/start-test.git "$HOME/.codex/skills
 | [纯 P](references/pure-prefill.md) | 4 × 并发 | RR=0 时全程 TTFT avg < 上限的 80%（默认 8 s）则并发加 16，首次达到或超过该目标后固定并发。正 RR 均匀到达，根据实测情况选择倒数插值或二分法，最小粒度为 0.001 req/s。找到全程 TTFT avg 严格小于上限 80% 的最大 RR 时停止，使用同轮实测全程 QPS 计算配比。确认 P 饱和仍无法达到目标时停止并报告未达标。保留实际前缀命中率，默认省略 KV 均值和峰值 |
 | [纯 D](references/pure-decode.md) | 10 × 并发 | 稳态 TPOT < 20 ms，比较稳态输出吞吐，正式结果表列出 D 端 KV Cache 均值和峰值 |
 | [PD 配比](references/pd-ratio.md) | 无需发压 | 按物理卡数计算理论单卡吞吐 |
-| [端到端](references/end-to-end.md) | 10 × 并发 | 同一稳态窗口同时满足两项时延要求，比较稳态单卡输出吞吐 |
+| [端到端](references/end-to-end.md) | 摸高 10 × 并发，峰值复测 4 × 并发 | 在同一稳态窗口满足双时延要求的点中，选取单卡输出吞吐最高的实测点。仅将正式请求数改为 4 倍并发，独立预热后复测一次，单列全程单卡输出吞吐。 |
 
 纯 D 和端到端摸高时，以当前最高达标并发点为中心，左右各验证至少两档。例如峰值在 C88，需检查 C86、C87、C89、C90，再结合 Running、Waiting、KV 和时延余量决定是否继续。峰值变化后重新补齐邻点。
 
